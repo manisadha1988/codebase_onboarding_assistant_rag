@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Where should I start reading the code?",
+    "category": "onboarding",
+    "answer": "Start with README.md for the layout, then app/main.py to see how the service is wired together, then app/api/routes.py to follow a request into the services layer."
+  },
+  {
+    "question": "How do I run the test suite?",
+    "category": "onboarding",
+    "answer": "Install the dev dependencies and run `pytest` from the repository root. Tests live in the tests/ directory."
+  },
+  {
+    "question": "How is proration calculated?",
+    "category": "billing",
+    "answer": "app/services/billing.py::prorate multiplies the monthly price by the billed days inside the period, divides by the total days in the period, and rounds to the nearest cent."
+  },
+  {
+    "question": "Where are invoices stored?",
+    "category": "billing",
+    "answer": "Invoices are saved to SQLite by InvoiceRepository in app/repositories/invoice_repo.py."
+  },
+  {
+    "question": "Where is configuration loaded from?",
+    "category": "configuration",
+    "answer": "app/config.py reads BILLING_CURRENCY, BILLING_MIN_INVOICE_CENTS and BILLING_DB_PATH from environment variables, with defaults for each."
+  },
+  {
+    "question": "How do I add a new API endpoint?",
+    "category": "development",
+    "answer": "Add a handler in app/api/routes.py that validates its payload and calls the service layer. Handlers should not talk to the repository directly."
+  },
+  {
+    "question": "How do I contribute a change safely?",
+    "category": "process",
+    "answer": "Keep changes small, add or update tests under tests/, run the full test suite, and open a pull request describing the behaviour change."
+  }
+]

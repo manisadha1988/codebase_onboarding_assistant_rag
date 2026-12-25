@@ -1,0 +1,1 @@
+"""Shop billing sample application."""

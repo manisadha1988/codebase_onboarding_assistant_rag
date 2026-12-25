@@ -1,0 +1,85 @@
+# Default configuration for codebase-onboarding-rag.
+#
+# Precedence (lowest -> highest):
+#   1. Defaults defined in src/codebase_rag/config.py
+#   2. This file (or the file named by RAG_CONFIG / --config)
+#   3. Environment overrides: RAG_<SECTION>__<KEY>, e.g. RAG_LLM__PROVIDER=openai
+#
+# Secrets (GITHUB_TOKEN, OPENAI_API_KEY, ANTHROPIC_API_KEY, RAG_API_KEY) are
+# read ONLY from the environment and are rejected if placed in this file.
+# Paths are resolved relative to the directory you run the commands from
+# (the project root).
+
+[app]
+name = "codebase-onboarding-rag"
+environment = "development"       # development | staging | production
+log_level = "INFO"
+log_json = true                   # structured JSON logs for production
+default_repo = "local/sample_repo"
+web_dir = "web"
+
+[server]
+host = "127.0.0.1"
+port = 8000
+
+[storage]
+sqlite_path = "data/rag.db"
+
+[github]
+api_base_url = "https://api.github.com"
+timeout_seconds = 20
+max_retries = 3
+
+[ingestion]
+max_file_bytes = 300000
+chunk_max_chars = 1500
+chunk_overlap_lines = 4
+files_per_commit = 50             # persist progress every N files
+max_concurrent_jobs = 2
+include_extensions = [
+    ".py", ".md", ".rst", ".txt", ".toml", ".yaml", ".yml", ".json", ".cfg", ".ini",
+    ".js", ".jsx", ".ts", ".tsx", ".go", ".java", ".kt", ".rs", ".rb", ".php", ".cs",
+    ".c", ".h", ".cpp", ".hpp", ".swift", ".sql", ".sh", ".html", ".css", ".scss",
+]
+include_filenames = ["Dockerfile", "Makefile", "Procfile"]
+exclude_dirs = [
+    ".git", "node_modules", "vendor", "dist", "build", "target", "coverage",
+    ".venv", "venv", "__pycache__", ".idea", ".vscode", ".mypy_cache", ".pytest_cache",
+]
+exclude_globs = ["*.min.js", "*.lock", "package-lock.json", "*.map", "*.snap"]
+priority_files = ["README.md", "pyproject.toml", "package.json", "docker-compose.yml", "Makefile"]
+
+[embeddings]
+provider = "hashing"              # hashing (offline, lexical) | openai (semantic, needs OPENAI_API_KEY)
+dimensions = 512
+model = "text-embedding-3-small"  # used when provider = "openai"
+base_url = "https://api.openai.com/v1"
+batch_size = 64
+timeout_seconds = 30
+
+[retrieval]
+top_k = 6                         # chunks sent to the LLM
+candidate_k = 24                  # candidates taken from each retriever before fusion
+rrf_k = 60                        # reciprocal-rank-fusion constant
+max_context_chars = 12000
+
+[llm]
+provider = "openai"               # extractive (no LLM, offline) | openai | anthropic
+model = "gpt-4.1-mini"            # Claude models need provider = "anthropic" and a matching base_url
+base_url = "https://api.openai.com/v1"
+max_tokens = 1024
+temperature = 0.0
+timeout_seconds = 60
+max_retries = 2
+
+[faq]
+seed_file = "config/faqs.json"
+match_threshold = 0.5             # Jaccard similarity needed to answer from the FAQ table
+
+[evals]
+dataset = "evals/golden.json"
+report_dir = "reports"
+min_intent_accuracy = 0.9
+min_hit_rate = 0.8
+min_mrr = 0.6
+min_grounded_rate = 0.9

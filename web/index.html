@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codebase Onboarding Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Codebase Onboarding Assistant</h1>
+    <label class="repo-picker">
+      Repository
+      <select id="repo-select" aria-label="Repository"></select>
+    </label>
+  </header>
+
+  <main class="chat">
+    <div id="messages" class="messages" role="log" aria-live="polite">
+      <div class="message assistant">
+        Ask me how this codebase works, or pick a common question below.
+      </div>
+    </div>
+
+    <form id="chat-form" class="composer" autocomplete="off">
+      <div class="faq-row">
+        <label for="faq-select">Common questions</label>
+        <select id="faq-select">
+          <option value="">Choose a question…</option>
+        </select>
+      </div>
+      <div class="input-row">
+        <input id="question" type="text" maxlength="2000" required minlength="3"
+               placeholder="e.g. How is proration calculated?" aria-label="Your question" />
+        <button id="send" type="submit">Ask</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

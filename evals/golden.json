@@ -1,0 +1,78 @@
+{
+  "name": "sample-repo-golden-v1",
+  "repo": {
+    "path": "examples/sample_repo"
+  },
+  "cases": [
+    {
+      "id": "proration-math",
+      "question": "How does the proration math work when a customer changes mid-cycle?",
+      "intent": "code_question",
+      "expected_paths": ["app/services/billing.py"],
+      "expected_terms": ["prorate", "days"]
+    },
+    {
+      "id": "plan-change-credit",
+      "question": "What happens to the charge when a customer switches to a different plan?",
+      "intent": "code_question",
+      "expected_paths": ["app/services/users.py"],
+      "expected_terms": ["change_plan", "credit"]
+    },
+    {
+      "id": "invoice-persistence",
+      "question": "Which code writes invoice rows to the database?",
+      "intent": "code_question",
+      "expected_paths": ["app/repositories/invoice_repo.py"],
+      "expected_terms": ["InvoiceRepository", "sqlite"]
+    },
+    {
+      "id": "minimum-invoice",
+      "question": "How is the minimum invoice amount enforced?",
+      "intent": "code_question",
+      "expected_paths": ["app/services/billing.py", "app/config.py"],
+      "expected_terms": ["minimum_invoice_cents"]
+    },
+    {
+      "id": "discount-validation",
+      "question": "Where is the discount percentage validated in create_invoice?",
+      "intent": "code_question",
+      "expected_paths": ["app/services/billing.py"],
+      "expected_terms": ["discount_percent"]
+    },
+    {
+      "id": "request-to-invoice",
+      "question": "How does an invoice creation payload become a saved invoice?",
+      "intent": "code_question",
+      "expected_paths": ["app/api/routes.py"],
+      "expected_terms": ["create_invoice_handler"]
+    },
+    {
+      "id": "settings-source",
+      "question": "Where do the database path and currency settings come from?",
+      "intent": "code_question",
+      "expected_paths": ["app/config.py"],
+      "expected_terms": ["BILLING_DB_PATH"]
+    },
+    {
+      "id": "overview-orientation",
+      "question": "Give me an overview of this repository and where I should start",
+      "intent": "overview",
+      "expected_paths": ["README.md", "app/main.py"],
+      "expected_terms": ["billing"]
+    },
+    {
+      "id": "faq-run-tests",
+      "question": "How do I run the test suite?",
+      "intent": "faq",
+      "expected_paths": [],
+      "expected_terms": ["pytest"]
+    },
+    {
+      "id": "faq-start-reading",
+      "question": "Where should I start reading the code?",
+      "intent": "faq",
+      "expected_paths": [],
+      "expected_terms": ["README.md"]
+    }
+  ]
+}
